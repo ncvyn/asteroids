@@ -3,10 +3,18 @@ import random
 import pygame
 
 from asteroid import Asteroid
-from constants import *
+from constants import (
+    ASTEROID_KINDS,
+    ASTEROID_MAX_RADIUS,
+    ASTEROID_MIN_RADIUS,
+    ASTEROID_SPAWN_RATE_SECONDS,
+    SCREEN_HEIGHT,
+    SCREEN_WIDTH,
+)
 
 
 class AsteroidField(pygame.sprite.Sprite):
+    containers: tuple[pygame.sprite.Group, ...] | None = None
     edges = [
         [
             pygame.Vector2(1, 0),
@@ -31,7 +39,10 @@ class AsteroidField(pygame.sprite.Sprite):
     ]
 
     def __init__(self):
-        pygame.sprite.Sprite.__init__(self, self.containers)
+        if self.containers is not None:
+            pygame.sprite.Sprite.__init__(self, *self.containers)
+        else:
+            pygame.sprite.Sprite.__init__(self)
         self.spawn_timer = 0.0
 
     def spawn(self, radius, position, velocity):
