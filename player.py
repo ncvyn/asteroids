@@ -1,24 +1,33 @@
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+from constants import (
+    LINE_WIDTH,
+    PLAYER_RADIUS,
+    PLAYER_SHOW_HITBOX,
+    PLAYER_SPEED,
+    PLAYER_TURN_SPEED,
+)
 
 
 class Player(CircleShape):
     def __init__(self, x, y):
-        super().__init__(x, y, PLAYER_RADIUS)
+        super().__init__(x, y, PLAYER_RADIUS * 0.25)
         self.rotation = 0
 
     def triangle(self) -> list[pygame.Vector2]:
+        radius = self.radius / 0.25
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
-        right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
-        a = self.position + forward * self.radius
-        b = self.position - forward * self.radius - right
-        c = self.position - forward * self.radius + right
+        right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * radius / 1.5
+        a = self.position + forward * radius
+        b = self.position - forward * radius - right
+        c = self.position - forward * radius + right
         return [a, b, c]
 
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+        if PLAYER_SHOW_HITBOX:
+            pygame.draw.circle(screen, "red", self.position, self.radius, LINE_WIDTH)
 
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
