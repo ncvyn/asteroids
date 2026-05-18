@@ -3,7 +3,11 @@ import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    def __init__(self, x, y, radius):
+    position: pygame.Vector2
+    velocity: pygame.Vector2
+    radius: float
+
+    def __init__(self, x: float, y: float, radius: float):
         # we will be using this later
         if hasattr(self, "containers"):
             super().__init__(self.containers)
